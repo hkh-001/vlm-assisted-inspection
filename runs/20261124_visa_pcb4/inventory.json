@@ -1,0 +1,42 @@
+{
+  "max_edge": 1600,
+  "inventory": {
+    "train/normal": 904,
+    "test/normal": 101,
+    "test/burnt,scratch,dirt": 1,
+    "test/burnt,dirt": 4,
+    "test/damage": 7,
+    "test/damage,dirt": 6,
+    "test/scratch,damage,extra": 1,
+    "test/burnt": 2,
+    "test/scratch,damage,dirt": 1,
+    "test/missing,dirt": 5,
+    "test/missing,damage": 3,
+    "test/scratch,damage": 1,
+    "test/damage,extra": 1,
+    "test/extra": 12,
+    "test/extra,dirt": 10,
+    "test/burnt,extra": 1,
+    "test/scratch,extra,dirt": 1,
+    "test/scratch,extra": 2,
+    "test/scratch,missing": 2,
+    "test/missing": 19,
+    "test/scratch,missing,dirt": 2,
+    "test/missing,damage,extra": 1,
+    "test/scratch,dirt": 3,
+    "test/scratch": 2,
+    "test/wrong place,dirt": 9,
+    "test/scratch,extra,wrong place": 1,
+    "test/missing,wrong place": 1,
+    "test/wrong place": 2
+  },
+  "selection": {
+    "development/normal": 4,
+    "development/appearance": 2,
+    "development/constraint": 2,
+    "reference/normal": 1,
+    "evaluation/normal": 10,
+    "evaluation/appearance": 10,
+    "evaluation/constraint": 10
+  }
+}

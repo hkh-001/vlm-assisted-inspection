@@ -1,0 +1,46 @@
+# ---- raw data / large local artifacts ----
+数据/
+data/
+datasets/
+*.zip
+*.dmg
+*.pkg
+*.7z
+*.tar
+*.tar.gz
+*.cache
+
+# ---- virtual environments / python caches ----
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---- run outputs / logs / derived images ----
+runs/
+outputs/
+derived/
+*.log
+
+# ---- model weights ----
+*.pt
+*.onnx
+*.pth
+*.engine
+
+# ---- OS / editor / office temp ----
+.DS_Store
+.~*
+~$*
