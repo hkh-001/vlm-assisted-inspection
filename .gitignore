@@ -29,7 +29,10 @@ secrets/
 *.pfx
 
 # ---- run outputs / logs / derived images ----
-runs/
+runs/**
+!runs/**/
+!runs/**/metrics.json
+!runs/**/metrics.md
 outputs/
 derived/
 *.log
