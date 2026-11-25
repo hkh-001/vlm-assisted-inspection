@@ -98,10 +98,14 @@ def write_line(stream, row):
     stream.flush()
 
 
+def validate_prompt(prompt):
+    if not prompt.strip() or "仅做接口测试" in prompt:
+        raise ConfigError("批量评测需要正式巡检提示词，不能使用空提示词或接口测试提示词")
+
+
 def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_meta=None):
     """Run one stage in a new output directory. Preserve terminal failures."""
-    if not config.prompt_text.strip() or "仅做接口测试" in config.prompt_text:
-        raise ConfigError("批量评测需要正式巡检提示词，不能使用空提示词或接口测试提示词")
+    validate_prompt(config.prompt_text)
     out = config.out_dir
     for name in ("predictions.jsonl", "errors.jsonl", "predictions.csv", "timing.csv", "run_meta.json"):
         assert_output_ignored(out / name, Path.cwd())
@@ -205,12 +209,66 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
     return totals
 
 
+def run_order_check(reference, target, images, config, transport):
+    """Check positional grounding with two requests and a neutral prompt."""
+    prompt = (
+        "分别独立判断图1和图2。请输出一个 JSON 对象，键只能为 image_1 和 image_2，"
+        "每个键的值均遵循下面的字段约定。按图号对应，不要合并两张图的证据。\n\n"
+        + config.prompt_text
+    )
+    out = config.out_dir
+    evidence = out / "order_check.json"
+    assert_output_ignored(evidence, Path.cwd())
+    out.mkdir(parents=True, exist_ok=False)
+    checks = []
+    for ids, expected in (
+        ([reference, target], [False, True]),
+        ([target, reference], [True, False]),
+    ):
+        urls = [images[key][0] for key in ids]
+        start = time.monotonic()
+        observed = []
+        error = None
+        try:
+            response = transport.create_image(config.model_id, prompt, urls, 0.0, config.max_tokens)
+        except TransportError as exc:
+            error = exc.kind
+        else:
+            try:
+                data = json.loads(response.content or "")
+            except json.JSONDecodeError:
+                error = "json"
+            else:
+                if not isinstance(data, dict) or data.keys() != {"image_1", "image_2"}:
+                    error = "schema"
+                else:
+                    for key in ("image_1", "image_2"):
+                        parsed = parse_image_content(json.dumps(data[key]))
+                        if not parsed.parse_ok:
+                            error = "schema"
+                        elif parsed.data["uncertain"]:
+                            observed.append(None)
+                        else:
+                            observed.append(parsed.data["is_anomaly"])
+        checks.append({
+            "input_ids": ids, "expected": expected, "observed": observed,
+            "error_kind": error, "seconds": round(time.monotonic() - start, 6),
+            "passed": error is None and observed == expected,
+        })
+    report = {"passed": all(check["passed"] for check in checks),
+              "model_id": config.model_id,
+              "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+              "checks": checks}
+    evidence.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--role", choices=("development", "evaluation"), required=True)
+    parser.add_argument("--role", choices=("development", "evaluation", "preflight"), required=True)
     parser.add_argument("--prompt", required=True, help="两组共用的巡检规则及 JSON 输出提示词")
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--max-attempts", type=int, default=3)
@@ -225,11 +283,24 @@ def main():
         args.text = False
         args.temperature = 0
         config = build_config(args, os.environ)
-        images = load_images(groups["reference"] + groups[args.role], args.data_root,
+        validate_prompt(config.prompt_text)
+        if args.role == "preflight":
+            targets = [row for row in groups["development"] if row["label"] == "anomaly"]
+            if not targets:
+                raise ConfigError("换序预检需要一张开发集异常图")
+            selected = [max(targets, key=lambda row: float(row["mask_fraction"]))]
+        else:
+            selected = groups[args.role]
+        images = load_images(groups["reference"] + selected, args.data_root,
                              config.max_image_mb)
         transport = OpenAITransport(config.api_base, config.api_key, config.timeout_s)
+        if args.role == "preflight":
+            report = run_order_check(groups["reference"][0]["sample_id"], selected[0]["sample_id"],
+                                     images, config, transport)
+            print(json.dumps(report, ensure_ascii=False))
+            return int(not report["passed"])
         totals = run_batch(groups, images, config, args.role, transport, expect_meta=args.expect_meta)
-    except (ConfigError, OSError, json.JSONDecodeError) as exc:
+    except (ConfigError, OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
     print(json.dumps(totals))
     return int(any(counts[metric] * 10 < counts["requests"] * 9
