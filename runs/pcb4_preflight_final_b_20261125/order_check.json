@@ -1,0 +1,48 @@
+{
+  "passed": false,
+  "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+  "api_base": {
+    "scheme": "http",
+    "host": "146.56.202.69",
+    "port": 13000,
+    "path_present": true,
+    "query_present": false
+  },
+  "timeout_seconds": 120.0,
+  "max_attempts": 2,
+  "prompt_sha256": "acdf7c11ff320193a6053a2387ad96f87da2efb6d5d277deccc18845a6e46252",
+  "checks": [
+    {
+      "input_ids": [
+        "pcb4-009",
+        "pcb4-008"
+      ],
+      "expected": true,
+      "observed": true,
+      "error_kind": null,
+      "attempts": [
+        {
+          "seconds": 34.2357915,
+          "kind": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input_ids": [
+        "pcb4-008",
+        "pcb4-009"
+      ],
+      "expected": false,
+      "observed": true,
+      "error_kind": null,
+      "attempts": [
+        {
+          "seconds": 61.437861,
+          "kind": null
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

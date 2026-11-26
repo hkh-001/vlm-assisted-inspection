@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+  "prompt_sha256": "a3385e9f3f9ad72b4a472e9c94dcea3d0c692651f9fdfd7c42107fc64e60f2d4",
+  "checks": [
+    {
+      "input_ids": [
+        "pcb4-009",
+        "pcb4-008"
+      ],
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "error_kind": null,
+      "seconds": 26.512066,
+      "passed": true
+    },
+    {
+      "input_ids": [
+        "pcb4-008",
+        "pcb4-009"
+      ],
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "error_kind": null,
+      "seconds": 36.971851,
+      "passed": true
+    }
+  ]
+}
