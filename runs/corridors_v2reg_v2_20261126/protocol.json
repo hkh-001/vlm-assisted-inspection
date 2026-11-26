@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "evaluation": {
+      "regression_cable": 1
+    }
+  },
+  "rounds": {
+    "evaluation": 2
+  }
+}

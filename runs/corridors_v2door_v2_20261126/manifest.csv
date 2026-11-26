@@ -1,0 +1,6 @@
+sample_id,role,image,frame_id,label,segment_id,expected,note
+door_open_000964,case,preview/door_000964.jpg,964,door,1:884-1043,anomaly,官方 door 标签（真值=开）；v1 两版均错报关闭；边缘视角、单帧不十分确凿
+door_open_008195,case,v2dev/door_open_candidate_008195.jpg,8195,door,training_mixed:7494-8200,anomaly,官方 door 标签（真值=开）；人工确认门扇向走廊内伸出、与墙面成角度、证据比 964 强
+door_closed_104962,case,v2dev/normal_control_104962.jpg,104962,door_closed,0:103058-106867,normal,仅人工判断、无官方标签、与 964 非同门；报告口径=对关闭状态的门是否误报为开
+door_far_036111,case,v2dev/door_unclear_candidate_036111.jpg,36111,door_far,1:35911-36311,unknown,官方 door 标签（真值=开）但远景证据弱；预期报无法判定；画面可能有两扇门
+door_extreme_far_007847,case,v2dev/door_open_candidate_007847.jpg,7847,door_extreme_far,training_mixed:7494-8200,unknown,官方 door 片段中点帧（真值=开）但门仅 18x55px 细节模糊；预期报无法判定

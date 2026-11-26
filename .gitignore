@@ -40,6 +40,7 @@ runs/**
 !runs/**/*.md
 !runs/**/review.csv
 !runs/**/order_check.json
+!runs/**/protocol.json
 outputs/
 derived/
 img_detected/

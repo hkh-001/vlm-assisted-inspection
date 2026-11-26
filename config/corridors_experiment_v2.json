@@ -34,6 +34,7 @@
     "conclusion": "弃权纪律改善；开门检出未改善（模型视觉限制）；汇报口径：同门开合敏感性未验证"
   },
   "notes": [
+    "清单与协议已归档副本入库：runs/corridors_evaluation_20261126T135200/manifest.csv（v1 冻结）、runs/corridors_v2dev_v2b_20261126/{manifest.csv,protocol.json}、runs/corridors_v2door_v2_20261126/、runs/corridors_v2eval_v2_20261126/、runs/corridors_v2reg_v2_20261126/；副本 sha256 与各 run_meta 记录一致。数据/ 内为工作副本，换机器时仍需单独交接样本与取帧缓存。",
     "v2 规则新增：远景线缆检查、天花板线槽/墙面固定箱体排除、已知干扰物(碎屑/螺丝/警示带)→normal、类别不可辨→is_anomaly=true+uncertain、边缘纸箱与通行区域重叠即报、疑似措辞强制 uncertain。",
     "ambiguous_object 样本 062586：两版模型均自信报 cable（与官方标签一致），歧义规则未触发，与门帧同属'低辨识度目标过度自信'观察。",
     "cable_002 回归：v2.1 看见目标但归入'已知干扰物'而判 normal，仍漏检；引入'看见但归为碎屑'的新失败模式。",
