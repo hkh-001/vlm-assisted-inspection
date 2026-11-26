@@ -1,0 +1,109 @@
+{
+  "provenance": {
+    "dataset": "Hazards&Robots Corridors",
+    "mode": "evaluation",
+    "condition": "A",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "manifest_sha256": "9dabe1eb6ca375fa6404ff331c6b8d783cc069ef225435f2728574cfaa9d225a",
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "prompt_sha256": {
+      "corridor": "86bf9746dabca50e8e86e7f6187e274f862bdad18da8acb8a31b31a1ec3e2186",
+      "door_case": "710cbedbf9128ed6867c0304e21cc0d356e16b757536a23d1c597b3475061897"
+    },
+    "image_sha256": {
+      "normal_002": "e4b6d32868a6f7d310878b5377a32258abc4b6046e24184ae1dece401502bff3",
+      "normal_003": "5d295719c41ac66bad8f96186584af0a299ff110de5a538d366079ca0539da1b",
+      "normal_004": "e384cdf2147202202845ebffeb3a4bed8ff6272dea4a1a3df68af094ca59bf05",
+      "normal_005": "99c8091ee7df9d2f9bbbcefe2c6b9300a9099ad2c442c8a75e108b6426fe6ff5",
+      "normal_006": "2ab0dcd8895b6500297e404e830b225c0b46c7e336fa69255e5963ad2535d4e4",
+      "normal_007": "7980bc25f4467ad740b35cc1647f8b124b6f44112b38f81d1c75990c9f5fae27",
+      "normal_008": "96dc4ec1560a6d48bbb4f9518e6b10e1602d9d470aa7475c3db31807991374d9",
+      "normal_009": "91222d4f0e16ef515e057b5fc17128c5c58fcf693803a3cecaaf8127081cd6da",
+      "normal_010": "0a5d51b07b072b52b0d48151b1fb71aa798a8a8be6a3c97e4c26c31fbfd737af",
+      "normal_011": "d37f95d5f6adc666f4078d00c93d43b43fbfcff7e4689e680c25cad55ccd8d40",
+      "box_002": "126157005674fa3b33395e9b76a24dde00f15ebcdf644e7edfbb0dcb59e879be",
+      "box_003": "1d3a641f9ff948df5f7726ab60480a4ff1be517ad6623cf475a88919597f0e3e",
+      "box_004": "abc4f978303190f3097b5404503f122a96a8b454ed65565aa7f9c80594f96290",
+      "box_005": "b3d4fca70a7660e444d2f097bf6d18afc8c555225804798406b977cd54c0426b",
+      "box_006": "24bae852704aafcb9c1a8706fc3d0824d637c732d3cb5ac1abaa60f6086c1806",
+      "box_007": "cb2744e3722a53a27ec4842597ec1fe050908cd11bcd90ae2d505320b1c52a1f",
+      "box_008": "cffa9382502a84c9518e31e561b7fe4804a66a059cc0ba74fa95bf79872419c2",
+      "box_009": "b5e6c3f44e84f6dbb80111ce639a86fda59d91420d34c4dce787692099ab5260",
+      "box_010": "ff8fac5c76b2396390958091480b0787e7ba3f6300dbc306a01f121aeb6dfefb",
+      "box_011": "570760f3b945e15672cbaebb7a3edbc7b558a3b9dd31e276756de5ced427803e",
+      "cable_002": "70f6892a7b2405889aaff3ee20d7d34dcd39493246920ef07d3fb5a0d2a9c33f",
+      "cable_003": "62f7d0f4fb2c9241375e8d404821f521557eb079d4f81a1b407da025dba4ca9e",
+      "cable_004": "c3268939df80e6b0f29cd8d7bf9a676cdea7318eb001d9d206a44f103efdac99",
+      "cable_005": "8c3057e6451aa5acb030fa8f23369f0c091923b155e3a925aea1822c190e0804",
+      "cable_006": "13f94cc7231b376c7336528429d67a104a8864ae255d06f54d11d72eebe711bb",
+      "cable_007": "3d98372c30cd5fc451510fb253dfeffc2e0ceb9c3d3494571a6c28b131aef66e",
+      "cable_008": "a9301deae2831a9bdcbfd8cf5c03d6765a41c8eb622b0256e7e609c1f36f792d",
+      "cable_009": "c04fc9a932d25dd9e4f999321b43f174151a96254926fb82077db9209c35cf24",
+      "cable_010": "5c8750503fe4aa05ed6f7fa5c8b18cd0a540136cb79de87eae9e9adc59df087b",
+      "cable_011": "273398455a035deaf70b74e8e2dd77993184db438da4f1319b45dfec9894c79e",
+      "door_001": "7f1a80aa099b1dee059e899c7e88f5991d2f333c9fae082c678bca7ccc6b7a97",
+      "door_002": "04254bca03a63463d640acf5a37bdd6b2da5fbfdf058304fe6c12eeb71904f71"
+    }
+  },
+  "main": {
+    "normal": {
+      "sample_count": 10,
+      "first_round": {
+        "normal": 10
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 10
+      },
+      "both_parsed": 10,
+      "same_judgment": 10
+    },
+    "box": {
+      "sample_count": 10,
+      "first_round": {
+        "anomaly": 10
+      },
+      "detection": {
+        "hits": 10,
+        "denominator": 10
+      },
+      "both_parsed": 10,
+      "same_judgment": 10,
+      "type_hit": {
+        "hits": 10,
+        "denominator": 10
+      }
+    },
+    "cable": {
+      "sample_count": 10,
+      "first_round": {
+        "normal": 1,
+        "anomaly": 9
+      },
+      "detection": {
+        "hits": 9,
+        "denominator": 10
+      },
+      "both_parsed": 9,
+      "same_judgment": 8,
+      "type_hit": {
+        "hits": 9,
+        "denominator": 9
+      }
+    }
+  },
+  "door_cases": {
+    "door_001": "normal",
+    "door_002": "normal"
+  },
+  "failed_requests": 1
+}

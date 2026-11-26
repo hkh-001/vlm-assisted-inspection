@@ -1,0 +1,76 @@
+{
+  "provenance": {
+    "dataset": "Hazards&Robots Corridors",
+    "mode": "development",
+    "condition": "A",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "manifest_sha256": "9dabe1eb6ca375fa6404ff331c6b8d783cc069ef225435f2728574cfaa9d225a",
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "prompt_sha256": {
+      "corridor": "86bf9746dabca50e8e86e7f6187e274f862bdad18da8acb8a31b31a1ec3e2186",
+      "door_case": "710cbedbf9128ed6867c0304e21cc0d356e16b757536a23d1c597b3475061897"
+    },
+    "image_sha256": {
+      "normal_001": "aa0fd3a02669bc756c6a22d58855481034c3c719f6b81d1c981ebed3a74d9047",
+      "box_001": "5835bc5aa53f8e8f3c07d29e3412db405acf7de2472010b571bf20aa4cc38bcf",
+      "cable_001": "15cd39baca65bd16d49596efe0fcf23d06247580715b09d802c56a3710ec8b3e"
+    }
+  },
+  "main": {
+    "normal": {
+      "sample_count": 1,
+      "first_round": {
+        "normal": 1
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 1
+      },
+      "both_parsed": 0,
+      "same_judgment": 0
+    },
+    "box": {
+      "sample_count": 1,
+      "first_round": {
+        "anomaly": 1
+      },
+      "detection": {
+        "hits": 1,
+        "denominator": 1
+      },
+      "both_parsed": 0,
+      "same_judgment": 0,
+      "type_hit": {
+        "hits": 1,
+        "denominator": 1
+      }
+    },
+    "cable": {
+      "sample_count": 1,
+      "first_round": {
+        "anomaly": 1
+      },
+      "detection": {
+        "hits": 1,
+        "denominator": 1
+      },
+      "both_parsed": 0,
+      "same_judgment": 0,
+      "type_hit": {
+        "hits": 1,
+        "denominator": 1
+      }
+    }
+  },
+  "door_cases": {},
+  "failed_requests": 0
+}

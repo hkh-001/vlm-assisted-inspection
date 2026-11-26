@@ -1,0 +1,41 @@
+{
+  "dataset": "Hazards&Robots Corridors",
+  "source": "https://zenodo.org/records/7859211",
+  "sample_manifest": "数据/HazardsAndRobots/Corridors/sample50_frozen/manifest.csv",
+  "prompt": "prompts/corridors_inspection_v1.txt",
+  "run_directory_prefix": "runs/corridors_",
+  "class_counts": {
+    "normal": 20,
+    "box": 15,
+    "cable": 15
+  },
+  "status": "frozen",
+  "notes": [
+    "开发、评测与门案例使用不同连续标注片段。",
+    "线缆远景样本 cable_002 保留在主评测分母，并单列解释。",
+    "家具大厅样本与远景线缆保留可追溯的分层字段。",
+    "门案例只核对可见开闭状态，单独展示。"
+  ],
+  "door_prompt": "prompts/corridors_door_v1.txt",
+  "runner": "scripts/run_corridors.py",
+  "condition": "A",
+  "protocol": {
+    "development": {
+      "normal": 1,
+      "box": 1,
+      "cable": 1,
+      "rounds": 1
+    },
+    "evaluation": {
+      "normal": 10,
+      "box": 10,
+      "cable": 10,
+      "rounds": 2
+    },
+    "case": {
+      "door": 2,
+      "rounds": 1
+    }
+  },
+  "segment_definition": "同一标签、帧号连续、环境相同，三者同时满足才属于同一连续标注片段。"
+}
