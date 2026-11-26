@@ -28,14 +28,23 @@ secrets/
 *.p12
 *.pfx
 
+# ---- local editor / assistant settings ----
+.claude/settings.local.json
+
 # ---- run outputs / logs / derived images ----
 runs/**
 !runs/**/
+!runs/**/manifest.csv
+!runs/**/inventory.json
 !runs/**/metrics.json
-!runs/**/metrics.md
+!runs/**/*.md
+!runs/**/review.csv
+!runs/**/order_check.json
 outputs/
 derived/
+img_detected/
 *.log
+!runs/20261124_visa_pcb4/prepare.log
 
 # ---- model weights ----
 *.pt

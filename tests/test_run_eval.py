@@ -42,7 +42,7 @@ class BatchEvaluationTests(unittest.TestCase):
                 out = Path(directory) / role
                 config = SimpleNamespace(
                     out_dir=out, prompt_text="shared schema", api_key="fake-secret",
-                    model_id="fake-model", max_attempts=2, timeout_s=10, max_tokens=None,
+                    model_id="fake-model", api_base="https://example.invalid/v1", max_attempts=2, timeout_s=10, max_tokens=None,
                 )
                 if role == "development":
                     interface = (ROOT / "prompts/interface_v0.txt").read_text(encoding="utf-8")

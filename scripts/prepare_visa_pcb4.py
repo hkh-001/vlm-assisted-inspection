@@ -49,8 +49,13 @@ def inspect(root, row, annotation, max_edge):
         for box in ndimage.find_objects(components):
             ys, xs = box
             w, h = xs.stop - xs.start, ys.stop - ys.start
-            boxes.append([w, h, round(w * sent_width / width, 2),
-                          round(h * sent_height / height, 2)])
+            x, y = xs.start, ys.start
+            boxes.append({
+                'original_xywh': [x, y, w, h],
+                'sent_xywh': [round(value * ratio, 2) for value, ratio in
+                              zip((x, y, w, h), (sent_width / width, sent_height / height,
+                                                 sent_width / width, sent_height / height))],
+            })
     elif mask or label.lower() != 'normal':
         raise ValueError(f"Conflicting normal label for {row['image']}")
     return dict(row, category=label, group=group, width=width, height=height,

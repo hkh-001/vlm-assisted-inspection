@@ -1,0 +1,11 @@
+Python 3.9.6
+numpy=2.0.2 Pillow=11.3.0 scipy=1.13.1
+{
+  "development/normal": 4,
+  "development/appearance": 2,
+  "development/constraint": 2,
+  "reference/normal": 1,
+  "evaluation/normal": 10,
+  "evaluation/appearance": 10,
+  "evaluation/constraint": 10
+}

@@ -1,0 +1,434 @@
+{
+  "provenance": {
+    "manifest_sha256": "e191a6cefda331b267ecbc38ef4e08fd8e2866c3a8d08f457f4f8326567730e7",
+    "predictions_sha256": "b60231c0caaf5be20cc4ddfc9f8920e7d68597602f121e751e993e13c3d61eb9",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "prompt_sha256": {
+      "A": "308f98a87ab5ee48da7fa3d0eba1082acb6138720ca5cd482bc5201979fafc40",
+      "B": "acdf7c11ff320193a6053a2387ad96f87da2efb6d5d277deccc18845a6e46252"
+    },
+    "source_run_dir": "pcb4_evaluation_20261125T132225"
+  },
+  "A": {
+    "overall": {
+      "category_hit_rate": {
+        "numerator": 7,
+        "denominator": 17,
+        "value": 0.4117647058823529
+      },
+      "first_run_counts": {
+        "normal": 11,
+        "anomaly": 18,
+        "unknown": 0,
+        "failed": 1
+      },
+      "recall": {
+        "numerator": 17,
+        "denominator": 20,
+        "value": 0.85
+      },
+      "precision": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "false_positive_rate": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1
+      },
+      "coverage": {
+        "numerator": 29,
+        "denominator": 30,
+        "value": 0.9666666666666667
+      },
+      "both_parsed": {
+        "numerator": 28,
+        "denominator": 30,
+        "value": 0.9333333333333333
+      },
+      "agreement": {
+        "numerator": 26,
+        "denominator": 28,
+        "value": 0.9285714285714286
+      }
+    },
+    "appearance": {
+      "category_hit_rate": {
+        "numerator": 7,
+        "denominator": 9,
+        "value": 0.7777777777777778
+      },
+      "first_run_counts": {
+        "normal": 1,
+        "anomaly": 9,
+        "unknown": 0,
+        "failed": 0
+      },
+      "recall": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "precision": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "both_parsed": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "agreement": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      }
+    },
+    "constraint": {
+      "category_hit_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      },
+      "first_run_counts": {
+        "normal": 2,
+        "anomaly": 8,
+        "unknown": 0,
+        "failed": 0
+      },
+      "recall": {
+        "numerator": 8,
+        "denominator": 10,
+        "value": 0.8
+      },
+      "precision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "both_parsed": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "agreement": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      }
+    },
+    "normal": {
+      "category_hit_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "first_run_counts": {
+        "normal": 8,
+        "anomaly": 1,
+        "unknown": 0,
+        "failed": 1
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "false_positive_rate": {
+        "numerator": 1,
+        "denominator": 10,
+        "value": 0.1
+      },
+      "coverage": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "both_parsed": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "agreement": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888
+      }
+    }
+  },
+  "B": {
+    "overall": {
+      "category_hit_rate": {
+        "numerator": 13,
+        "denominator": 19,
+        "value": 0.6842105263157895
+      },
+      "first_run_counts": {
+        "normal": 8,
+        "anomaly": 21,
+        "unknown": 0,
+        "failed": 1
+      },
+      "recall": {
+        "numerator": 19,
+        "denominator": 20,
+        "value": 0.95
+      },
+      "precision": {
+        "numerator": 19,
+        "denominator": 21,
+        "value": 0.9047619047619048
+      },
+      "false_positive_rate": {
+        "numerator": 2,
+        "denominator": 10,
+        "value": 0.2
+      },
+      "coverage": {
+        "numerator": 29,
+        "denominator": 30,
+        "value": 0.9666666666666667
+      },
+      "both_parsed": {
+        "numerator": 29,
+        "denominator": 30,
+        "value": 0.9666666666666667
+      },
+      "agreement": {
+        "numerator": 26,
+        "denominator": 29,
+        "value": 0.896551724137931
+      }
+    },
+    "appearance": {
+      "category_hit_rate": {
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666
+      },
+      "first_run_counts": {
+        "normal": 0,
+        "anomaly": 9,
+        "unknown": 0,
+        "failed": 1
+      },
+      "recall": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "precision": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "both_parsed": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "agreement": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      }
+    },
+    "constraint": {
+      "category_hit_rate": {
+        "numerator": 7,
+        "denominator": 10,
+        "value": 0.7
+      },
+      "first_run_counts": {
+        "normal": 0,
+        "anomaly": 10,
+        "unknown": 0,
+        "failed": 0
+      },
+      "recall": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "precision": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "false_positive_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "both_parsed": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "agreement": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      }
+    },
+    "normal": {
+      "category_hit_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "first_run_counts": {
+        "normal": 8,
+        "anomaly": 2,
+        "unknown": 0,
+        "failed": 0
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "false_positive_rate": {
+        "numerator": 2,
+        "denominator": 10,
+        "value": 0.2
+      },
+      "coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "both_parsed": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "agreement": {
+        "numerator": 7,
+        "denominator": 10,
+        "value": 0.7
+      }
+    }
+  },
+  "review": {
+    "A": {
+      "adopt": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "modify": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reject": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 29,
+        "value": 0.0
+      },
+      "pending": 29,
+      "noncandidate_reviewed": 0
+    },
+    "B": {
+      "adopt": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "modify": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reject": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 29,
+        "value": 0.0
+      },
+      "pending": 29,
+      "noncandidate_reviewed": 0
+    },
+    "overall": {
+      "adopt": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "modify": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "reject": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 58,
+        "value": 0.0
+      },
+      "pending": 58,
+      "noncandidate_reviewed": 0
+    }
+  }
+}

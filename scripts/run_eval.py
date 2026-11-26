@@ -13,7 +13,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from qwen_probe.config import ConfigError, _load_image, build_config
+from qwen_probe.config import ConfigError, _load_image, api_base_public, build_config
 from qwen_probe.parsing import parse_image_content
 from qwen_probe.redaction import redact_value
 from qwen_probe.runner import _backoff_delay
@@ -114,6 +114,7 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
                for condition, prefix in CONDITIONS.items()}
     metadata = {
         "role": role, "model_id": config.model_id, "temperature": 0,
+        "api_base": api_base_public(config.api_base),
         "timeout_seconds": config.timeout_s, "max_attempts": config.max_attempts,
         "max_tokens": config.max_tokens, "reference_id": reference,
         "prompt_sha256": {key: hashlib.sha256(value.encode()).hexdigest()
@@ -125,7 +126,7 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
         if not isinstance(previous, dict) or previous.get("role") != "development":
             raise ConfigError("冻结配置必须来自开发集 run_meta.json")
         fields = ("model_id", "temperature", "timeout_seconds", "max_attempts",
-                  "max_tokens", "reference_id", "prompt_sha256")
+                  "max_tokens", "reference_id", "prompt_sha256", "api_base")
         differences = [key for key in fields if key not in previous or previous[key] != metadata[key]]
         hashes = previous.get("image_sha256")
         if not isinstance(hashes, dict) or hashes.get(reference) != images[reference][1]:
@@ -138,6 +139,7 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
     )
     totals = {key: {"requests": 0, "received": 0, "parsed": 0} for key in prompts}
     judgments = {}
+    early_timeouts = 0
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as predictions, \
          (out / "errors.jsonl").open("w", encoding="utf-8") as errors, \
          (out / "predictions.csv").open("w", encoding="utf-8", newline="") as summary, \
@@ -198,6 +200,13 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
                     totals[condition]["requests"] += 1
                     totals[condition]["received"] += response is not None
                     totals[condition]["parsed"] += data is not None
+                    if role == "evaluation" and len(judgments) <= 20:
+                        early_timeouts += sum(attempt["kind"] == "timeout" for attempt in attempts)
+                        if len(judgments) == 20 and early_timeouts >= 3:
+                            raise ConfigError(
+                                f"前 20 条记录出现 {early_timeouts} 次请求超时，批次已暂停；"
+                                "保留现有结果，排查后重新验证开发集配置"
+                            )
     if role == "evaluation":
         for condition, counts in totals.items():
             pairs = [(judgments[row["sample_id"], condition, 1],
@@ -210,53 +219,31 @@ def run_batch(groups, images, config, role, transport, sleep=time.sleep, expect_
 
 
 def run_order_check(reference, target, images, config, transport):
-    """Check positional grounding with two requests and a neutral prompt."""
-    prompt = (
-        "分别独立判断图1和图2。请输出一个 JSON 对象，键只能为 image_1 和 image_2，"
-        "每个键的值均遵循下面的字段约定。按图号对应，不要合并两张图的证据。\n\n"
-        + config.prompt_text
-    )
+    """Check the second-image judgment under the exact production B prompt."""
+    prompt = f"{CONDITIONS['B']}\n\n{config.prompt_text}"
     out = config.out_dir
     evidence = out / "order_check.json"
     assert_output_ignored(evidence, Path.cwd())
     out.mkdir(parents=True, exist_ok=False)
     checks = []
-    for ids, expected in (
-        ([reference, target], [False, True]),
-        ([target, reference], [True, False]),
-    ):
+    for ids, expected in (([reference, target], True), ([target, reference], False)):
         urls = [images[key][0] for key in ids]
-        start = time.monotonic()
-        observed = []
-        error = None
-        try:
-            response = transport.create_image(config.model_id, prompt, urls, 0.0, config.max_tokens)
-        except TransportError as exc:
-            error = exc.kind
-        else:
-            try:
-                data = json.loads(response.content or "")
-            except json.JSONDecodeError:
-                error = "json"
-            else:
-                if not isinstance(data, dict) or data.keys() != {"image_1", "image_2"}:
-                    error = "schema"
-                else:
-                    for key in ("image_1", "image_2"):
-                        parsed = parse_image_content(json.dumps(data[key]))
-                        if not parsed.parse_ok:
-                            error = "schema"
-                        elif parsed.data["uncertain"]:
-                            observed.append(None)
-                        else:
-                            observed.append(parsed.data["is_anomaly"])
+        response, attempts = call(transport, config, prompt, urls, time.sleep)
+        parsed = parse_image_content(response.content or "") if response is not None else None
+        error = attempts[-1]["kind"] if parsed is None else (
+            None if parsed.parse_ok else "schema"
+        )
+        observed = None
+        if parsed is not None and parsed.parse_ok and not parsed.data["uncertain"]:
+            observed = parsed.data["is_anomaly"]
         checks.append({
             "input_ids": ids, "expected": expected, "observed": observed,
-            "error_kind": error, "seconds": round(time.monotonic() - start, 6),
-            "passed": error is None and observed == expected,
+            "error_kind": error, "attempts": attempts,
+            "passed": error is None and observed is expected,
         })
     report = {"passed": all(check["passed"] for check in checks),
-              "model_id": config.model_id,
+              "model_id": config.model_id, "api_base": api_base_public(config.api_base),
+              "timeout_seconds": config.timeout_s, "max_attempts": config.max_attempts,
               "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
               "checks": checks}
     evidence.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
