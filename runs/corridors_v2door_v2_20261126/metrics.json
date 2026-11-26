@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "dataset": "Hazards&Robots Corridors",
+    "mode": "evaluation",
+    "condition": "A",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "manifest_sha256": "5befe525ea6537030b33e9af745ee9c46558bc1c49716b2ae7c9ce87c37a2a3f",
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "protocol_roles": {
+      "case": {
+        "door": 2,
+        "door_closed": 1,
+        "door_far": 1,
+        "door_extreme_far": 1
+      }
+    },
+    "rounds": {
+      "case": 2
+    },
+    "prompt_sha256": {
+      "corridor": "86bf9746dabca50e8e86e7f6187e274f862bdad18da8acb8a31b31a1ec3e2186",
+      "door_case": "a4aabb87904cb9112eb827eb490175cac2acf51f5a24f1fc3c01d9718fa3b4d5"
+    },
+    "image_sha256": {
+      "door_open_000964": "7f1a80aa099b1dee059e899c7e88f5991d2f333c9fae082c678bca7ccc6b7a97",
+      "door_open_008195": "a653deef1e0be831ee26066e52f1c51eb677f0b5dbee404dc9569254e7e6b6c0",
+      "door_closed_104962": "aff98ebe2e52e9125d6a643cf9bfb8f7cc341e08138cd34c11f220f3cfc3296e",
+      "door_far_036111": "04254bca03a63463d640acf5a37bdd6b2da5fbfdf058304fe6c12eeb71904f71",
+      "door_extreme_far_007847": "e15633db81cd4b7165199234133b41594faed42d4737333548eff59692855cb4"
+    }
+  },
+  "main": {},
+  "door_cases": {
+    "door_open_000964": "normal",
+    "door_open_008195": "normal",
+    "door_closed_104962": "normal",
+    "door_far_036111": "unknown",
+    "door_extreme_far_007847": "unknown"
+  },
+  "failed_requests": 0
+}

@@ -1,0 +1,121 @@
+{
+  "provenance": {
+    "dataset": "Hazards&Robots Corridors",
+    "mode": "evaluation",
+    "condition": "A",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "manifest_sha256": "96ea63979e4d036e7ed88689c27288dd6180e9d97cfee59a81b646f6f29f278c",
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "protocol_roles": {
+      "evaluation": {
+        "normal": 3,
+        "box": 2,
+        "cable": 3,
+        "debris": 2,
+        "tape": 1
+      }
+    },
+    "rounds": {
+      "evaluation": 2
+    },
+    "prompt_sha256": {
+      "corridor": "8b45e8c091ee6e613d7bf4f79fb32289aa59209d72fb28e3dde6e885e4acb9af",
+      "door_case": "710cbedbf9128ed6867c0304e21cc0d356e16b757536a23d1c597b3475061897"
+    },
+    "image_sha256": {
+      "cable_eval_090835": "2da5386aa83a32cf4d9a36d4d031f582c60b28b20f34814533b07de3f23431f9",
+      "cable_eval_041795": "422723c7329ca59c4624b2a8d4f92a95ffe3ebb87681fb9a9ca2b85e2640b27b",
+      "cable_eval_044170": "ae5adbab063b6d020981afe2f2933fc365b5bbae40484ecd1e8830aecfe8094f",
+      "box_eval_052190": "e2eee345dd1462f1637b7701fe1bf97b74dbf5ab986d817508e344ed0486513a",
+      "box_eval_074234": "fb282b855bdb6a009b20d19190c7e57e59126f8d6681f408ebc4c7a6d77f2bc0",
+      "normal_eval_000535": "14f084ca5de8d2081e3ff70e686c04abbd44bd71ed04889dc120cb7e14ed49f0",
+      "normal_eval_040846": "8d8c780059737df55acbdd6820ea2f11597893b61729b3ed6f1c789f75054a02",
+      "normal_eval_002162": "b16dc9a5a0f91428220e693a7ec3c32a595670057225fcc3e58b9c269151c052",
+      "debris_eval_020088": "16fc7ffefebd0349ff5a342e4cb5147d8478d128fa38e25446d71dd4e8ba36bd",
+      "debris_eval_065532": "9c80cab728ab1ff0a422d78e02646f3154c8ea1dd42548b8ea7bb5db5d82a85c",
+      "tape_eval_032094": "a254b9d90ed300b4aee3345b61a86c0e55dc2be96176a9035e872582d9458d65"
+    }
+  },
+  "main": {
+    "normal": {
+      "sample_count": 3,
+      "first_round": {
+        "normal": 3
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 3
+      },
+      "both_parsed": 3,
+      "same_judgment": 3
+    },
+    "box": {
+      "sample_count": 2,
+      "first_round": {
+        "anomaly": 1,
+        "normal": 1
+      },
+      "detection": {
+        "hits": 1,
+        "denominator": 2
+      },
+      "both_parsed": 2,
+      "same_judgment": 2,
+      "type_hit": {
+        "hits": 1,
+        "denominator": 1
+      }
+    },
+    "cable": {
+      "sample_count": 3,
+      "first_round": {
+        "anomaly": 3
+      },
+      "detection": {
+        "hits": 3,
+        "denominator": 3
+      },
+      "both_parsed": 3,
+      "same_judgment": 3,
+      "type_hit": {
+        "hits": 3,
+        "denominator": 3
+      }
+    },
+    "debris": {
+      "sample_count": 2,
+      "first_round": {
+        "normal": 2
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 2
+      },
+      "both_parsed": 2,
+      "same_judgment": 1
+    },
+    "tape": {
+      "sample_count": 1,
+      "first_round": {
+        "normal": 1
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 1
+      },
+      "both_parsed": 1,
+      "same_judgment": 1
+    }
+  },
+  "door_cases": {},
+  "failed_requests": 0
+}

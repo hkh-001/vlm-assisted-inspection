@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "dataset": "Hazards&Robots Corridors",
+    "mode": "evaluation",
+    "condition": "A",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "manifest_sha256": "05cef3825c7568194b9efe09bb52e15359c9d07a42691c44e9b2f93051edb48c",
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "protocol_roles": {
+      "evaluation": {
+        "regression_cable": 1
+      }
+    },
+    "rounds": {
+      "evaluation": 2
+    },
+    "prompt_sha256": {
+      "corridor": "8b45e8c091ee6e613d7bf4f79fb32289aa59209d72fb28e3dde6e885e4acb9af",
+      "door_case": "710cbedbf9128ed6867c0304e21cc0d356e16b757536a23d1c597b3475061897"
+    },
+    "image_sha256": {
+      "regression_cable_002": "70f6892a7b2405889aaff3ee20d7d34dcd39493246920ef07d3fb5a0d2a9c33f"
+    }
+  },
+  "main": {
+    "regression_cable": {
+      "sample_count": 1,
+      "first_round": {
+        "normal": 1
+      },
+      "false_alarm": {
+        "hits": 0,
+        "denominator": 1
+      },
+      "both_parsed": 1,
+      "same_judgment": 1
+    }
+  },
+  "door_cases": {},
+  "failed_requests": 0
+}

@@ -1,0 +1,42 @@
+{
+  "dataset": "Hazards&Robots Corridors",
+  "source": "https://zenodo.org/records/7859211",
+  "status": "frozen",
+  "condition": "A",
+  "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+  "prompt": "prompts/corridors_inspection_v2.txt",
+  "prompt_v1_reference": "prompts/corridors_inspection_v1.txt",
+  "runner": "scripts/run_corridors.py",
+  "development": {
+    "manifest": "数据/HazardsAndRobots/Corridors/v2dev/v2_development_manifest.csv",
+    "protocol": "数据/HazardsAndRobots/Corridors/protocol_v2_development.json",
+    "composition": "normal 3 + box 2 + cable 6 + ambiguous_object 1 + debris 2 + screws 1 + tape 2 = 17"
+  },
+  "evaluation": {
+    "manifest": "数据/HazardsAndRobots/Corridors/v2eval/v2_evaluation_manifest.csv",
+    "manifest_sha256": "96ea63979e4d036e7ed88689c27288dd6180e9d97cfee59a81b646f6f29f278c",
+    "protocol": "数据/HazardsAndRobots/Corridors/protocol_v2_evaluation.json",
+    "composition": "normal 3 + box 2 + cable 3 + debris 2 + tape 1 = 11（未参与调参片段）",
+    "sampling_rule": "cable 段取 start+10；debris/tape 段取 3 帧挑 1（start+10/mid/mid+30）；normal/box 段取中帧",
+    "coverage_gaps": "门 0 段；真远景线缆（约10米）0 段；螺丝负例 0 段；样本量 11 小于 v1 的 30"
+  },
+  "regression": {
+    "manifest": "数据/HazardsAndRobots/Corridors/v2eval/v2_regression_manifest.csv",
+    "protocol": "数据/HazardsAndRobots/Corridors/protocol_v2_regression.json",
+    "samples": "cable_002（v1 首轮漏检的远景线缆，仅诊断不计分母）"
+  },
+  "door_diagnostic": {
+    "manifest": "数据/HazardsAndRobots/Corridors/v2dev/v2_door_manifest.csv",
+    "protocol": "数据/HazardsAndRobots/Corridors/protocol_v2_door.json",
+    "door_prompt_v1": "prompts/corridors_door_v1.txt",
+    "door_prompt_v2": "prompts/corridors_door_v2.txt",
+    "report": "runs/corridors_v2door_v2_20261126/door_diagnostic.md",
+    "conclusion": "弃权纪律改善；开门检出未改善（模型视觉限制）；汇报口径：同门开合敏感性未验证"
+  },
+  "notes": [
+    "v2 规则新增：远景线缆检查、天花板线槽/墙面固定箱体排除、已知干扰物(碎屑/螺丝/警示带)→normal、类别不可辨→is_anomaly=true+uncertain、边缘纸箱与通行区域重叠即报、疑似措辞强制 uncertain。",
+    "ambiguous_object 样本 062586：两版模型均自信报 cable（与官方标签一致），歧义规则未触发，与门帧同属'低辨识度目标过度自信'观察。",
+    "cable_002 回归：v2.1 看见目标但归入'已知干扰物'而判 normal，仍漏检；引入'看见但归为碎屑'的新失败模式。",
+    "数据/ 目录被 Git 忽略：v2dev/v2eval 样本、目视表、取帧缓存与稀疏索引换工作区时需单独交接。"
+  ]
+}
