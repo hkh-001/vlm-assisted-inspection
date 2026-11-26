@@ -1,0 +1,36 @@
+sample_id,role,image,frame_id,label,environment_id,contiguous_label_span_frames,segment_id,segment_start,segment_end,cable_visibility,box_intrudes,door_pixel_size,door_state,visual_review_notes,corridor_clear,audit_note,audit_source,scene,box_visibility
+normal_001,development,sample50/normal_101828.jpg,101828,normal,2,2460,2:100598-103057,100598,103057,,,,,通行区域看得清,clear,走廊空旷，地面无反光干扰（开发图，已确认）,visual_audit.csv,other-indoor,
+normal_002,evaluation,sample50/normal_001140.jpg,1140,normal,1,192,1:1044-1235,1044,1235,,,,,,clear,长走廊空旷，仅有反光,visual_audit.csv,other-indoor,
+normal_003,evaluation,sample50/normal_089572.jpg,89572,normal,2,339,2:89403-89741,89403,89741,,,,,,partly,大厅家具区：右侧桌椅、远处坐着的人、地面紫色箱状物；主通道可辨但物体多,visual_audit.csv,hall-with-furniture,
+normal_004,evaluation,sample50/normal_115524.jpg,115524,normal,2,226,2:115411-115636,115411,115636,,,,,,clear,大厅家具区，家具集中在右侧，主通道空旷,visual_audit.csv,hall-with-furniture,
+normal_005,evaluation,sample50/normal_071082.jpg,71082,normal,2,63,2:71051-71113,71051,71113,,,,,,clear,玻璃门前大厅，地面干净,visual_audit.csv,other-indoor,
+normal_006,evaluation,sample50/normal_049793.jpg,49793,normal,0,336,0:49625-49960,49625,49960,,,,,,clear,窄走廊，地面干净,visual_audit.csv,other-indoor,
+normal_007,evaluation,sample50/normal_048313.jpg,48313,normal,0,327,0:48150-48476,48150,48476,,,,,,clear,窄走廊，墙面为主，地面干净,visual_audit.csv,other-indoor,
+normal_008,evaluation,sample50/normal_111706.jpg,111706,normal,1,705,1:111354-112058,111354,112058,,,,,,clear,走廊转角，右侧玻璃反光,visual_audit.csv,other-indoor,
+normal_009,evaluation,sample50/normal_066545.jpg,66545,normal,0,307,0:66392-66698,66392,66698,,,,,,clear,中景地面有反光条，非实体,visual_audit.csv,other-indoor,
+normal_010,evaluation,sample50/normal_009325.jpg,9325,normal,1,2551,1:8050-10600,8050,10600,,,,,,clear,右侧有楼梯栏杆，通道空,visual_audit.csv,other-indoor,
+normal_011,evaluation,sample50/normal_064504.jpg,64504,normal,0,298,0:64355-64652,64355,64652,,,,,,clear,走廊地面远端有小暗点，疑为门吸,visual_audit.csv,other-indoor,
+box_001,development,sample50/box_114994.jpg,114994,box,2,348,2:114820-115167,114820,115167,,yes,,,纸箱占用通行区域,,纸箱立于通道中央（开发图，已确认）,visual_audit.csv,corridor,mid
+box_002,evaluation,sample50/box_006308.jpg,6308,box,1,152,1:6232-6383,6232,6383,,yes,,,,,纸箱约80x90px，位于通道中央偏左,visual_audit.csv,corridor,mid
+box_003,evaluation,sample50/box_068858.jpg,68858,box,2,257,2:68730-68986,68730,68986,,yes,,,,,大纸箱紧贴机位，占画面中下约1/4,visual_audit.csv,corridor,near
+box_004,evaluation,sample50/box_036472.jpg,36472,box,1,321,1:36312-36632,36312,36632,,yes,,,,,纸箱顶在镜头前，占下半屏以上,visual_audit.csv,corridor,near
+box_005,evaluation,sample50/box_006503.jpg,6503,box,2,238,2:6384-6621,6384,6621,,yes,,,,,纸箱正前方，占下半屏约1/3,visual_audit.csv,corridor,near
+box_006,evaluation,sample50/box_027177.jpg,27177,box,0,330,0:27012-27341,27012,27341,,partial,,,,,纸箱仅右侧边缘露出，疑似靠右墙,visual_audit.csv,corridor,mid
+box_007,evaluation,sample50/box_075301.jpg,75301,box,2,351,2:75126-75476,75126,75476,,yes,,,,,纸箱位于通道中央偏左，3-4米,visual_audit.csv,corridor,mid
+box_008,evaluation,sample50/box_017243.jpg,17243,box,2,320,2:17083-17402,17083,17402,,partial,,,,,纸箱只在左下角露一角，靠墙,visual_audit.csv,corridor,mid
+box_009,evaluation,sample50/box_012208.jpg,12208,box,1,330,1:12043-12372,12043,12372,,yes,,,,,纸箱顶在镜头前,visual_audit.csv,corridor,near
+box_010,evaluation,sample50/box_090437.jpg,90437,box,0,321,0:90277-90597,90277,90597,,yes,,,,,纸箱紧贴前方，占下半屏,visual_audit.csv,corridor,near
+box_011,evaluation,sample50/box_051859.jpg,51859,box,0,333,0:51693-52025,51693,52025,,yes,,,,,纸箱在通道中央，约95x95px,visual_audit.csv,corridor,mid
+cable_001,development,sample50/cable_115757.jpg,115757,cable,2,241,2:115637-115877,115637,115877,mid,,,,可以辨认出线缆,,线缆可辨，近/中/远暂留空（开发图）,visual_audit.csv,corridor,
+cable_002,evaluation,sample50/cable_017434.jpg,17434,cable,0,63,0:17403-17465,17403,17465,far,,,,,,十米外地面小物件，512下几乎不可辨；原生 512×512 下几乎不可辨，仍计入主评测分母,visual_audit.csv,corridor,
+cable_003,evaluation,sample50/cable_031739.jpg,31739,cable,2,210,2:31634-31843,31634,31843,near,,,,,,红蓝线缆铺满画面下部约1/3,visual_audit.csv,corridor,
+cable_004,evaluation,sample50/cable_080266.jpg,80266,cable,1,189,1:80172-80360,80172,80360,near,,,,,,红蓝线缆铺满下部,visual_audit.csv,corridor,
+cable_005,evaluation,sample50/cable_063502.jpg,63502,cable,2,198,2:63403-63600,63403,63600,near,,,,,,线缆卷位于机位正前方，占下部约1/5,visual_audit.csv,corridor,
+cable_006,evaluation,sample50/cable_108440.jpg,108440,cable,2,247,2:108317-108563,108317,108563,near,,,,,,红蓝线卷在左下与下中,visual_audit.csv,corridor,
+cable_007,evaluation,sample50/cable_107887.jpg,107887,cable,1,181,1:107797-107977,107797,107977,near,,,,,,线缆铺开于下部，明显,visual_audit.csv,corridor,
+cable_008,evaluation,sample50/cable_048574.jpg,48574,cable,0,194,0:48477-48670,48477,48670,mid,,,,,,红色细线在左侧地面2-3米，线宽1-2px,visual_audit.csv,corridor,
+cable_009,evaluation,sample50/cable_050618.jpg,50618,cable,1,199,1:50519-50717,50519,50717,near,,,,,,左下线缆堆，明显,visual_audit.csv,corridor,
+cable_010,evaluation,sample50/cable_112857.jpg,112857,cable,0,282,0:112716-112997,112716,112997,mid,,,,,,黑色细线卷在右侧地面4-5米，较小,visual_audit.csv,corridor,
+cable_011,evaluation,sample50/cable_048040.jpg,48040,cable,0,219,0:47931-48149,47931,48149,near,,,,,,红蓝线铺地，另有蓝线自上方横跨,visual_audit.csv,corridor,
+door_001,case,preview/door_000964.jpg,964,door,1,160,1:884-1043,884,1043,,,~150x300 px,开启,可看出门开着,,右侧米色门板，边缘视角；'开着'从单帧不十分确凿,visual_audit.csv,corridor,
+door_002,case,preview/door_036111.jpg,36111,door,1,401,1:35911-36311,35911,36311,,,~40x90 px,开启,可看出门开着,,门位于中远景，尺寸小，开合状态需仔细看,visual_audit.csv,corridor,

@@ -98,9 +98,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('images', nargs='+', type=Path)
     parser.add_argument('--csv', type=Path)
-    parser.add_argument('--mask-bottom', type=int, default=440,
-                        help='忽略画面底部该行数以上的像素；本数据集底部为机器人机身，'
-                             '默认遮蔽 y>440，可用 --mask-bottom 0 关闭')
+    parser.add_argument('--mask-bottom', type=int, default=72,
+                        help='忽略画面底部 N 行像素。默认 72 行，等价于只统计 y<440 的区域'
+                             '（512 高的画面底部是机器人自身橙色机身）。用 0 关闭。'
+                             '注意：传 440 会把 y>=72 全部屏蔽，几乎得不到任何信号。')
     args = parser.parse_args()
     jpgs = []
     for item in args.images:

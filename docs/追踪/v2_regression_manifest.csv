@@ -1,0 +1,2 @@
+sample_id,role,image,frame_id,label,segment_id,expected,note
+regression_cable_002,evaluation,sample50/cable_017434.jpg,17434,regression_cable,0:17403-17465,anomaly,v1 首轮漏检的远景线缆（官方 cable，约 10 米外小物件）；仅作回归诊断、不计入评测分母

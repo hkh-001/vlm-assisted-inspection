@@ -1,0 +1,16 @@
+{
+  "roles": {
+    "development": {
+      "normal": 3,
+      "box": 2,
+      "cable": 6,
+      "ambiguous_object": 1,
+      "debris": 2,
+      "screws": 1,
+      "tape": 2
+    }
+  },
+  "rounds": {
+    "development": 2
+  }
+}

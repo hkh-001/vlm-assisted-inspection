@@ -1,0 +1,20 @@
+image,verdict,note
+cable_small_candidate_090925,剔除,线缆铺满画面下部，近距大团，不属于细小/远景
+cable_small_candidate_062586,合格,约3-4米处地面小暗物，体积小；但单帧辨识度偏低，需人确认是线缆
+cable_small_candidate_097119,合格,约2-3米，红蓝线缆，属中等距离，不算细小
+cable_small_candidate_041893,剔除,线缆占满画面下部，近距大团
+cable_small_candidate_044270,剔除,线缆占满画面下部，近距大团，且背景有家具区
+cable_control_candidate_030759,合格,左侧约2-3米红线圈，中等大小，适合做中距对照
+cable_control_candidate_050239,合格,约4-5米成束红蓝线缆，体积小，是本批最接近远景的可用样本
+box_edge_candidate_017654,合格,纸箱在画面左侧边缘、贴墙、很近，符合边缘纸箱
+box_edge_candidate_057081,分组有误,纸箱在通道中央约5米处、约50x50px，属中远距纸箱，不是边缘纸箱
+normal_control_104962,合格,走廊通畅；右侧一扇关闭的白门清晰可见，可兼作关门参照
+normal_control_125239,合格,走廊通畅，墙面木色，地面干净
+normal_control_037992,合格,大厅家具场景（两侧桌椅），无纸箱/线缆；与评测集两张家具大厅同类
+hard_negative_119016,偏弱,debris 仅在画面最底部边缘露出一条，基本未入镜，判别价值低
+hard_negative_112387,合格,约5-6米处地面几个小白点，细小、易误判
+hard_negative_039829,优质,地面散落小螺丝，细碎且密集，最容易被误判成线缆
+hard_negative_064815,偏弱,红白带在高处/远角，几乎不可见；地面小暗点过小
+hard_negative_089943,合格,红白警示带斜拉于高处，细长但悬空，测'细长物≠地面线缆'
+door_closed_candidate_000870,不合格,画面为另一段走廊（白墙、天花管线、火警铃），未见可辨认的门；不是964那扇门
+door_unclear_candidate_036111,合格,门在中远景、约40x90px，适合做'看不清应弃权'的样本

@@ -1,0 +1,14 @@
+{
+  "roles": {
+    "evaluation": {
+      "normal": 3,
+      "box": 2,
+      "cable": 3,
+      "debris": 2,
+      "tape": 1
+    }
+  },
+  "rounds": {
+    "evaluation": 2
+  }
+}

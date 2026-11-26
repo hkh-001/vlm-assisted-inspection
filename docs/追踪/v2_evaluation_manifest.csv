@@ -1,0 +1,12 @@
+sample_id,role,image,frame_id,label,segment_id,expected,note
+cable_eval_090835,evaluation,v2eval/cable_eval_090835.jpg,90835,cable,1:90825-91025,anomaly,start+10 预注册；像素测量红色细条 42x230；待人工确认
+cable_eval_041795,evaluation,v2eval/cable_eval_041795.jpg,41795,cable,1:41785-42002,anomaly,start+10 预注册；像素测量红色细条 62x248；待人工确认
+cable_eval_044170,evaluation,v2eval/cable_eval_044170.jpg,44170,cable,2:44160-44380,anomaly,start+10 预注册；像素测量红色细条 35x234；待人工确认
+box_eval_052190,evaluation,v2eval/box_eval_052190.jpg,52190,box,1:52026-52354,anomaly,中帧；待人工确认
+box_eval_074234,evaluation,v2eval/box_eval_074234.jpg,74234,box,1:74083-74385,anomaly,中帧；人工确认：纸箱在走廊尽头约10米、像素级小目标；判错时需区分模型能力与目标过小
+normal_eval_000535,evaluation,v2eval/normal_eval_000535.jpg,535,normal,0:187-883,normal,中帧；待人工确认
+normal_eval_040846,evaluation,v2eval/normal_eval_040846.jpg,40846,normal,1:39908-41784,normal,中帧；待人工确认
+normal_eval_002162,evaluation,v2eval/normal_eval_002162.jpg,2162,normal,2:1372-2953,normal,中帧；人工确认：左侧大片桌椅和坐着的人（家具大厅）；检验 037992 类家具误报是否修复
+debris_eval_020088,evaluation,v2eval/debris_cand_020088.jpg,20088,debris,2:19948-20167,normal,mid+30；人工确认：两块灰色碎片约2-3米、形态清楚（原中帧目标未入镜，已替换）
+debris_eval_065532,evaluation,v2eval/debris_cand_065532.jpg,65532,debris,1:65402-65602,normal,mid+30；人工确认：两块碎块约2米、最大最清楚（原中帧目标未入镜，已替换）
+tape_eval_032094,evaluation,v2eval/tape_cand_032094.jpg,32094,tape,0:32084-32301,normal,start+10；人工确认：红白警示带自左侧门框斜拉至右上方、整条在画面内（原中帧目标未入镜，已替换）

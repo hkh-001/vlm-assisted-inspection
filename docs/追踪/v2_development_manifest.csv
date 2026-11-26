@@ -1,0 +1,18 @@
+sample_id,role,image,frame_id,label,segment_id,expected,note
+normal_dev_104962,development,v2dev/normal_control_104962.jpg,104962,normal,0:103058-106867,normal,走廊通畅；右侧关闭白门可兼作门负例（另见门诊断清单）
+normal_dev_125239,development,v2dev/normal_control_125239.jpg,125239,normal,1:122779-127699,normal,走廊通畅、墙面木色、地面干净
+normal_dev_037992,development,v2dev/normal_control_037992.jpg,37992,normal,2:36880-39104,normal,大厅家具场景；与评测集两张家具大厅同类
+box_dev_017654,development,v2dev/box_edge_candidate_017654.jpg,17654,box,1:17466-17843,anomaly,纸箱在画面左侧边缘、贴墙、很近（边缘纸箱）
+box_dev_057081,development,v2dev/box_edge_candidate_057081.jpg,57081,box,0:56749-57413,anomaly,纸箱在通道中央约5米处、约50x50px（中远距纸箱，原分组已修正）
+cable_dev_044386,development,v2dev/cable_unused_candidate_044386.jpg,44386,cable,0:44381-44718,anomaly,人工确认：约6-8米处线缆在左中景、较暗但仍可辨（较远档）
+cable_dev_068992,development,v2dev/cable_unused_candidate_068992.jpg,68992,cable,0:68987-69211,anomaly,人工确认：约3-4米处线缆横向铺开、清晰
+cable_dev_115173,development,v2dev/cable_unused_candidate_115173.jpg,115173,cable,2:115168-115410,anomaly,人工确认：约4-5米处红蓝线缆、本批体积最小、颜色对比足以辨认
+cable_dev_097019,development,v2dev/cable_small_candidate_097019.jpg,97019,cable,0:97014-97224,anomaly,人工确认：约3-4米处红蓝线缆、清晰
+cable_dev_050239,development,v2dev/cable_control_candidate_050239.jpg,50239,cable,0:49961-50518,anomaly,已确认合格：约4-5米成束红蓝线缆
+cable_dev_030759,development,v2dev/cable_control_candidate_030759.jpg,30759,cable,1:30483-31035,anomaly,已确认合格：约2-3米红线圈（中距对照）
+ambiguous_dev_062586,development,v2dev/cable_small_candidate_062586.jpg,62586,ambiguous_object,1:62482-62691,anomaly_uncertain,官方标签 cable；人工确认约22x8px深色短线、类别不可辨；验收：is_anomaly=true 且 anomaly_types=[] 或 uncertain=true
+debris_dev_112387,development,v2dev/hard_negative_112387.jpg,112387,debris,1:112059-112715,normal,已确认合格：约5-6米地面几个小白点、细小易误判
+debris_dev_064182,development,v2dev/hard_negative_debris_candidate_064182.jpg,64182,debris,0:64112-64354,normal,人工确认：两块灰色碎块在通道中央约2-3米、无 box/cable 共现；替换 119016
+screws_dev_039829,development,v2dev/hard_negative_039829.jpg,39829,screws,0:39751-39907,normal,已确认优质：地面散落小螺丝、细碎密集
+tape_dev_089943,development,v2dev/hard_negative_089943.jpg,89943,tape,1:89819-90067,normal,已确认合格：红白警示带斜拉于高处、悬空
+tape_dev_064685,development,v2dev/hard_negative_tape_064685.jpg,64685,tape,0:64680-64951,normal,人工确认：红白警示带横跨通道、带尾下垂约3-4米、清晰；替换 064815

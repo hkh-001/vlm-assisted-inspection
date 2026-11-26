@@ -1,0 +1,37 @@
+image,frame_id,note_hint,verdict,note
+090830,90830,"seg 90825-91025 start+5 | measured: red 124px 42×230@(239,282)",,
+090925,90925,"seg 90825-91025 mid, audit: 剔除 近距大团 | measured: red 7214px 398×374@(17,138)",,
+062487,62487,seg 62482-62691 start+5 | measured: no red/blue,,
+062586,62586,"seg 62482-62691 mid, audit: 合格 地面小暗物 | measured: no red/blue",合格（改用途）,用户确认：22x8px深色短线类别不可辨；官方标签 cable；入开发集 ambiguous_object
+097019,97019,seg 97014-97224 start+5 | measured: no red/blue,合格,用户确认：约3-4米红蓝线缆、清晰；入开发集 cable
+097119,97119,"seg 97014-97224 mid, audit: 合格 中等距离 | measured: red 133px 138×227@(156,285)",,
+041790,41790,"seg 41785-42002 start+5 | measured: red 173px 28×248@(225,264)",,
+041893,41893,"seg 41785-42002 mid, audit: 剔除 近距大团 | measured: red 15581px 498×272@(0,240)",,
+044165,44165,"seg 44160-44380 start+5 | measured: red 176px 44×235@(258,267)",,
+044270,44270,"seg 44160-44380 mid, audit: 剔除 近距大团 | measured: red 1860px 298×214@(214,297); blue 30px 124×99@(200,329)",,
+030488,30488,seg 30483-31035 start+5 | measured: no red/blue,,
+030759,30759,"seg 30483-31035 mid, audit: 合格 中距对照 | measured: red 483px 157×188@(99,308)",,
+049966,49966,"seg 49961-50518 start+5 | measured: red 207px 124×212@(132,284)",,
+050239,50239,"seg 49961-50518 mid, audit: 合格 最接近远景 | measured: red 23px 36×11@(251,490)",,
+115173,115173,"seg 115168-115410 start+5 | measured: red 210px 81×224@(214,284)",合格,用户确认：约4-5米红蓝线缆，本批最小，颜色对比足以辨认；入开发集 cable
+115289,115289,"seg 115168-115410 mid | measured: red 3369px 384×188@(56,324)",,
+115405,115405,"seg 115168-115410 end-5 | measured: red 179px 52×223@(237,280)",,
+044386,44386,"seg 44381-44718 start+5 | measured: red 12px 17×6@(266,490)",合格,用户确认：约6-8米线缆在左中景、较暗仍可辨；入开发集 cable（较远档）
+044549,44549,"seg 44381-44718 mid | measured: red 12px 88×186@(186,307)",,
+044713,44713,seg 44381-44718 end-5 | measured: no red/blue,,
+064685,64685,"tape seg 64680-64951 start+5 | measured: red 192px 198×347@(119,149)",合格,用户确认：红白警示带横跨通道、带尾下垂约3-4米；替换 064815 入开发集 tape
+064815,64815,"tape mid, audit: 偏弱 几乎不可见 | measured: red 14px 16×7@(267,489)",,
+064946,64946,"tape end-5 | measured: red 155px 200×339@(132,157)",,
+118891,118891,"debris seg 118886-119146 start+5 | measured: red 32px 16×7@(266,489)",,
+119016,119016,"debris mid, audit: 偏弱 基本未入镜 | measured: red 47px 17×8@(265,485)",,
+119141,119141,"debris end-5 | measured: red 38px 34×14@(255,490)",,
+011108,11108,"debris seg 11010-11207 mid, NEW | measured: no red/blue",,
+045323,45323,"debris seg 45219-45428 mid, NEW | measured: no red/blue",,
+077507,77507,"debris seg 77409-77606 mid, NEW | measured: red 28px 33×9@(249,487)",,
+064182,64182,"debris seg 64112-64354 mid, NEW | measured: red 52px 43×23@(251,489)",合格,用户确认：两块灰色碎块通道中央约2-3米、无共现；替换 119016 入开发集 debris
+007499,7499,tm seg 7494-8200 start+5 | measured: no red/blue,,
+007847,7847,"tm seg 7494-8200 mid, 官方 door | measured: no red/blue",,
+008195,8195,tm seg 7494-8200 end-5 | measured: no red/blue,合格,用户确认：左侧门扇向走廊内伸出、与墙面成角度，开门证据比 964 强；入门诊断正例
+000964,964,"v1 door case, audit: 门开着(单帧不确凿) | measured: no red/blue",,
+104962,104962,"normal, audit: 走廊通畅+关闭白门 | measured: red 22px 24×15@(265,489)",,
+036111,36111,"door 远景 ~40x90px, 应弃权样本 | measured: no red/blue",,

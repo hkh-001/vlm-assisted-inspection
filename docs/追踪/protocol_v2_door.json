@@ -1,0 +1,13 @@
+{
+  "roles": {
+    "case": {
+      "door": 2,
+      "door_closed": 1,
+      "door_far": 1,
+      "door_extreme_far": 1
+    }
+  },
+  "rounds": {
+    "case": 2
+  }
+}
