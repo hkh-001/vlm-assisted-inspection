@@ -1,0 +1,20 @@
+T1-A offline demo (security-fixed code; fake transport; no real network)
+date: 2026-11-07T11:08:54+08:00
+
+OFFLINE SIMULATED DEMO - no real network; not a Qwen result
+out_dir: /Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/20261107T030854Z_pid57408
+network_ok (simulated branch): True
+parse_ok: True
+content_review: pending
+client_call_attempts: 1
+exit_code: 0
+demo1_exit=0
+
+OFFLINE SIMULATED DEMO - no real network; not a Qwen result
+out_dir: /Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/20261107T030854Z_pid57410
+network_ok (simulated branch): True
+parse_ok: True
+content_review: pending
+client_call_attempts: 1
+exit_code: 0
+demo2_exit=0

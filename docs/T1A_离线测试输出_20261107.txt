@@ -1,0 +1,46 @@
+T1-A unittest run (bare-body and field-name fixes)
+date: 2026-11-07T11:20:20+08:00
+python: Python 3.9.6
+command: python -m unittest discover -s tests -v
+
+test_anomaly_types_must_be_list_of_strings (test_offline.OfflineRunnerTests) ... ok
+test_auth_no_retry (test_offline.OfflineRunnerTests) ... ok
+test_cli_reports_actual_not_available_status (test_offline.OfflineRunnerTests) ... ok
+test_conflicting_model (test_offline.OfflineRunnerTests) ... ok
+test_empty_content (test_offline.OfflineRunnerTests) ... ok
+test_gitignore_guard (test_offline.OfflineRunnerTests) ... ok
+test_image_success_and_files (test_offline.OfflineRunnerTests) ... ok
+test_invalid_json (test_offline.OfflineRunnerTests) ... ok
+test_is_anomaly_null_requires_uncertain (test_offline.OfflineRunnerTests) ... ok
+test_missing_env_key (test_offline.OfflineRunnerTests) ... ok
+test_no_network_calls (test_offline.OfflineRunnerTests) ... ok
+test_output_dir_exists (test_offline.OfflineRunnerTests) ... ok
+test_rate_limit_then_success (test_offline.OfflineRunnerTests) ... ok
+test_redaction_data_url_removed (test_offline.OfflineRunnerTests) ... ok
+test_redaction_error_message (test_offline.OfflineRunnerTests) ... ok
+test_redaction_response_echo (test_offline.OfflineRunnerTests) ... ok
+test_redaction_sk_value_removed_not_appended (test_offline.OfflineRunnerTests) ... ok
+test_redirect_no_retry (test_offline.OfflineRunnerTests) ... ok
+test_runner_drops_field_name_containing_api_key (test_offline.OfflineRunnerTests) ... ok
+test_runner_redacts_bare_image_body_in_error (test_offline.OfflineRunnerTests) ... ok
+test_runner_redacts_bare_image_body_in_success (test_offline.OfflineRunnerTests) ... ok
+test_runner_redacts_echoed_image_and_server_fields (test_offline.OfflineRunnerTests) ... ok
+test_runner_redacts_echoed_image_in_error (test_offline.OfflineRunnerTests) ... ok
+test_schema_missing (test_offline.OfflineRunnerTests) ... ok
+test_server_exhausted (test_offline.OfflineRunnerTests) ... ok
+test_text_mode (test_offline.OfflineRunnerTests) ... ok
+test_timeout_exhausted (test_offline.OfflineRunnerTests) ... ok
+test_tls_no_retry (test_offline.OfflineRunnerTests) ... ok
+test_client_parameters_and_max_retries_zero (test_offline.OpenAITransportTests) ... ok
+test_exception_mapping (test_offline.OpenAITransportTests) ... ok
+test_image_data_url_uses_fixture_bytes (test_offline.OpenAITransportTests) ... ok
+test_image_request_construction (test_offline.OpenAITransportTests) ... ok
+test_text_request_construction (test_offline.OpenAITransportTests) ... ok
+test_tls_exception_mapping (test_offline.OpenAITransportTests) ... ok
+test_307_and_308_are_not_followed (test_offline.RedirectTests) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.252s
+
+OK
+unittest_exit=0

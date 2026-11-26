@@ -1,0 +1,9 @@
+OFFLINE SECURITY EVIDENCE - no real network; fictional credentials
+redirect_307: api.example=1 evil.example=0 error_kind=redirect
+redirect_308: api.example=1 evil.example=0 error_kind=redirect
+redaction_run: exit_code=0 key_present=False image_present=False body_present=False redacted_image_marker=True redacted_marker=True run_meta_redacted=True out_dir=/Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/security_evidence_20261107T032015Z_pid58447
+error_redaction_run: exit_code=2 key_present=False image_present=False redacted_marker=True run_meta_redacted=True error_log_redacted=True out_dir=/Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/security_evidence_error_20261107T032015Z_pid58447
+bare_body_success: exit_code=0 body_present=False redacted_image_marker=True run_meta_redacted=True out_dir=/Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/security_evidence_bare_success_20261107T032015Z_pid58447
+bare_body_error: exit_code=2 body_present=False redacted_image_marker=True run_meta_redacted=True error_log_redacted=True out_dir=/Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/security_evidence_bare_error_20261107T032015Z_pid58447
+field_name: exit_code=0 key_present=False field_name_present=False safe_field_kept=True run_meta_redacted=True out_dir=/Users/hkh/Desktop/project/灵媒实验室/projdct1/runs/_offline_selftest/security_evidence_field_name_20261107T032015Z_pid58447
+security_evidence_exit=0

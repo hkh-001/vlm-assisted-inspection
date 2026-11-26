@@ -81,7 +81,7 @@ def api_base_public(api_base: str) -> Dict[str, Any]:
     }
 
 
-def _validate_api_base(raw: str) -> str:
+def _validate_api_base(raw: str, confirmed_http_base: str = "") -> str:
     value = raw.strip()
     if not value:
         raise ConfigError("CM_API_BASE 未设置")
@@ -96,7 +96,11 @@ def _validate_api_base(raw: str) -> str:
         raise ConfigError("CM_API_BASE 不得包含 query 或 fragment")
 
     host = (parts.hostname or "").lower()
-    if parts.scheme != "https" and host not in ("localhost", "127.0.0.1", "::1"):
+    if (
+        parts.scheme != "https"
+        and host not in ("localhost", "127.0.0.1", "::1")
+        and value.rstrip("/") != confirmed_http_base.rstrip("/")
+    ):
         raise ConfigError(
             "拒绝通过非 HTTPS 连接发送密钥；如平台仅支持 HTTP，请先书面确认"
         )
@@ -232,7 +236,7 @@ def build_config(args: Any, environ: Mapping[str, str], cwd: Optional[Path] = No
     else:
         raise ConfigError("CM_MODEL_ID 未设置，且未提供 --model")
 
-    api_base = _validate_api_base(env_base)
+    api_base = _validate_api_base(env_base, environ.get("CM_CONFIRMED_HTTP_BASE", ""))
 
     temperature = float(getattr(args, "temperature", 0.0))
     timeout_s = float(getattr(args, "timeout", 120.0))

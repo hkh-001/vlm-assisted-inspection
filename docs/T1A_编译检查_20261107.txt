@@ -1,0 +1,47 @@
+T1-A compile and static checks (bare-body and field-name fixes)
+date: 2026-11-07T11:20:20+08:00
+note: default compileall tried to write macOS Python cache outside workspace;
+      used PYTHONPYCACHEPREFIX=/tmp/dsh_t1a_pycache to keep all writes local.
+
+=== compileall ===
+compile_exit=0
+
+=== config/qwen.env.example syntax ===
+bash_n_exit=0
+
+=== CLI help (no network) ===
+usage: python -m qwen_probe.cli [-h] [--version] (--image IMAGE | --text)
+                                [--prompt PROMPT] [--out OUT] [--model MODEL]
+                                [--temperature TEMPERATURE]
+                                [--timeout TIMEOUT]
+                                [--max-attempts MAX_ATTEMPTS]
+                                [--max-tokens MAX_TOKENS]
+                                [--max-image-mb MAX_IMAGE_MB]
+
+Minimal Qwen/OpenAI-compatible interface probe. T1-A supports one image or one
+text preflight per run. No batch mode and no formal evaluation.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --image IMAGE         single JPEG/PNG image to send
+  --text                text-only preflight; uses the fixed prompt
+                        '请只回复：接口测试成功'
+  --prompt PROMPT       prompt file for image mode (default:
+                        prompts/interface_v0.txt)
+  --out OUT             run output directory (must not exist; default:
+                        runs/<UTC>_<mode>)
+  --model MODEL         model ID override; if it conflicts with CM_MODEL_ID,
+                        the run stops
+  --temperature TEMPERATURE
+  --timeout TIMEOUT
+  --max-attempts MAX_ATTEMPTS
+                        client call attempts (default 1; 1 disables retries)
+  --max-tokens MAX_TOKENS
+                        only send when the platform confirms support
+  --max-image-mb MAX_IMAGE_MB
+cli_help_exit=0
+
+=== CLI config guard (no credentials; no network) ===
+CONFIG_ERROR: CM_API_BASE 未设置
+cli_no_env_exit=4
