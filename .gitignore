@@ -57,3 +57,6 @@ img_detected/
 .DS_Store
 .~*
 ~$*
+
+# ---- Univer 编辑工程文件（中间产物）----
+*.univer
