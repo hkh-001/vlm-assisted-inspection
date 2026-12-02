@@ -108,6 +108,9 @@ class MachineRoomTests(unittest.TestCase):
         self.assertEqual(m["truth_abnormal"]["null"], 1)
         self.assertEqual(m["truth_normal"]["normal"], 1)
         self.assertEqual(m["baselines"]["all_abnormal"]["truth_abnormal"]["abnormal"], 1)
+        self.assertEqual(m["baselines"]["all_normal"]["truth_abnormal"]["normal"], 1)
+        self.assertEqual(m["baselines"]["all_normal"]["truth_normal"]["normal"], 1)
+        self.assertEqual(m["baselines"]["all_null"]["truth_normal"]["null"], 1)
         self.assertEqual(m["both_valid"], 1)      # a1 第二轮 failed，不计入分母
         self.assertEqual(m["same_verdict"], 1)
 

@@ -49,10 +49,15 @@ def compute(manifest, predictions, round_no=1):
     tn = table["normal"]["normal"]
     fp = table["normal"]["abnormal"]
 
+    def baseline(verdict):
+        """退化策略下，两行真值各自的完整四态分布（不只是被判定的那一档）。"""
+        return {"truth_abnormal": {v: (n_ab if v == verdict else 0) for v in VERDICTS},
+                "truth_normal": {v: (n_no if v == verdict else 0) for v in VERDICTS}}
+
     baselines = {
-        "all_abnormal": {"truth_abnormal": {"abnormal": n_ab}, "truth_normal": {"abnormal": n_no}},
-        "all_normal": {"truth_abnormal": {"normal": n_ab}, "truth_normal": {"normal": n_no}},
-        "all_null": {"truth_abnormal": {"null": n_ab}, "truth_normal": {"null": n_no}},
+        "all_abnormal": baseline("abnormal"),
+        "all_normal": baseline("normal"),
+        "all_null": baseline("null"),
     }
 
     per_sample = {}
@@ -92,11 +97,13 @@ def markdown(m):
         lines.append(f"| {name} | {row['abnormal']} | {row['normal']} | {row['null']} | {row['failed']} | {total} |")
     c = m["confusion"]
     lines += ["", "## 基线（同口径，用来判断模型是否只靠「全说有问题」拿分）", "",
-              "| 策略 | 异常图的判异常 | 正常图的判异常 |",
-              "|---|---:|---:|",
-              f"| 全部报异常 | {m['baselines']['all_abnormal']['truth_abnormal']['abnormal']} | {m['baselines']['all_abnormal']['truth_normal']['abnormal']} |",
-              f"| 全部报正常 | 0 | 0 |",
-              f"| 全部弃权 | 0 | 0 |"]
+              "| 策略 | 异常图·判异常 | 异常图·判正常 | 异常图·弃权 | 异常图·失败 | "
+              "正常图·判异常 | 正常图·判正常 | 正常图·弃权 | 正常图·失败 |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for key, name in (("all_abnormal", "全部报异常"), ("all_normal", "全部报正常"), ("all_null", "全部弃权")):
+        b = m["baselines"][key]
+        cells = [b["truth_abnormal"][v] for v in VERDICTS] + [b["truth_normal"][v] for v in VERDICTS]
+        lines.append("| " + name + " | " + " | ".join(str(c) for c in cells) + " |")
     lines += ["", "## 一致性", "",
               f"两轮均有效：{m['both_valid']} 张；其中三态判断一致：{m['same_verdict']} 张。"
               "只统计两轮都有效的样本，不把两轮当独立样本。"]
