@@ -49,7 +49,9 @@ def read_manifest(path):
 
 def evaluate(rows, images, config, transport, rounds, manifest_bytes):
     out = config.out_dir
-    for name in ("predictions.jsonl", "run_meta.json", "metrics.json"):
+    # 与 run_corridors / run_eval 一致：只对含原始响应的文件设防；
+    # metrics.json 属于 .gitignore 白名单（设计上允许入库），不在此列。
+    for name in ("predictions.jsonl", "run_meta.json"):
         assert_output_ignored(out / name, Path.cwd())
 
     meta = {

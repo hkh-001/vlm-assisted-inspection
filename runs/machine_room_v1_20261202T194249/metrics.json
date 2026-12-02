@@ -1,0 +1,86 @@
+{
+  "provenance": {
+    "dataset": "machine_room_v1",
+    "model_id": "DeepSeek-V4.1-Flash-1017-Event",
+    "api_base": {
+      "scheme": "http",
+      "host": "146.56.202.69",
+      "port": 13000,
+      "path_present": true,
+      "query_present": false
+    },
+    "temperature": 0,
+    "timeout_seconds": 120.0,
+    "max_attempts": 2,
+    "rounds": 2,
+    "prompt_sha256": "e2ae9e0bff08c4cef91db9e14b3b9e7e8714564d6d8be6c08e9025c79f678804",
+    "manifest_sha256": "cd18f00ed7ad61926ce93561910ce4f909868fb61b185b8c07aac1c962bb1d75",
+    "sample_count": 30,
+    "truth_counts": {
+      "abnormal": 11,
+      "normal": 19,
+      "pending": 0
+    },
+    "image_sha256": {
+      "mr-001": "28b83ffae1f3470e103fa9d2bffd8db4a837eeb632739a8c276476d4c398f9dd",
+      "mr-002": "afe53a8d07303005ffb8b526e6692880ed6524acec76970bf304a35df6718d1d",
+      "mr-003": "e8054516ae3a4ebf95c0d98c5fa0497013fa41d273bc8f5429cce36cf977c13e",
+      "mr-004": "1e42277aebb5ae609be31818ebab5fd3034d90a0d11437fd37a4fc4b60a33de8",
+      "mr-005": "c696dd912b3b7ac9f94293cf4406e3dd546fc208cae19a681c8a8ab060d8bd6c",
+      "mr-006": "0fad5c69af924dae3b291b7b4bdfd64f4d142188fd4370c4e6acaa44f7fa82c7",
+      "mr-007": "08a65b57d26d05fe7fe606b80046ab663f4a04a1bbe444fbd473b3b42ed9bada",
+      "mr-008": "60805f43f4a85baf253375abaa34ac6cb21e808e184414f638e368c3cbf4836e",
+      "mr-009": "9e1b1bf3798a315ae910667f0590fbc46e6735e01382f15bc254956798b15be1",
+      "mr-010": "3db438063659333b4c530c66ee39f280d088c738237ca17d0ee5eb4bc47a2875",
+      "mr-011": "a0ce1f0e834384032d4056f269e46f1f14da25afb102cc654521bfad3f5e7284",
+      "mr-012": "bd1c9a19a78667965958709e7859e0ead397c381c0e8cdd40b0ee691ee037252",
+      "mr-013": "5c7ba9188d6eed94ff2ce1e5ad06df91ab5ffd6021f89a5a6dc4d4ca86b458bb",
+      "mr-014": "89c588ac2520efa97af186a50d2dd3540eea127ce68eafe16c7a2986c295b62f",
+      "mr-015": "fdf9779814357fdb10478d07967411e74d89370136b8271b34d434b555c4edd0",
+      "mr-016": "5cd13787c21a0c17e4788cdede2c86d296322baa037ddde5ae8bbd27615c9282",
+      "mr-017": "cc44d91d7b111b7f9e0989784a24ecad214d98552911f000235643a4f7ac06dc",
+      "mr-018": "f61c9e51497daac9b184eda5f386373ebcd6b1d506608be8e2908b814af0d6d4",
+      "mr-019": "8a017f19a09c34f63abc91f56dec66b94f8e1470168cccb1fca81a622f6c127c",
+      "mr-020": "14209e24837add7c365ec9a828852fc43f840835937ad4674797fdd9f0191d0d",
+      "mr-021": "937d7c3fe0641c5ad5334e165b57ae89c3c8f1438c3ac5e2880f957521d55cf4",
+      "mr-022": "92a81fab3f9b3120473736dc22bfb440965eba7cf222b3e30a4c0438235f54fd",
+      "mr-023": "f5f3a6c7150af6a5972ab4b0741813ac830b94abb6e6a409aef480180b2a5450",
+      "mr-024": "b4ad33ef44b84817e9fd2a79925ef82c7871f8d02c28703d98b5e8908f6fed90",
+      "mr-025": "a9088791d2e7d1213870df4885cf7f286b78ad33bde49e2e5722225a6ff7bfd3",
+      "mr-026": "a5aad6931c6cc10e9df92c14327f41a61ddc215f8ea43f1fb0a321195ddd3ad7",
+      "mr-027": "b08c810749991ebf7a83d89ee9ebc007b6cca76e1c0b974dd775f031558902f0",
+      "mr-028": "0c9c58f1c65170216ce8d8526b075f8646a273cd7f3eb86dc8c2b9cdd5af52dc",
+      "mr-029": "e98ed57bb0dd625df341069b4bd63f2e7d3a8be10dced157e128352c0d1a2fc7",
+      "mr-030": "2b7dcf76c8a5797536d1b548d842963f9b3a7b57b92a845b3cd61efd9d0f8bbe"
+    }
+  },
+  "counts": {
+    "requests": 60,
+    "received": 60,
+    "parsed": 59,
+    "failed": 1
+  },
+  "by_truth": {
+    "abnormal": {
+      "abnormal": 15,
+      "normal": 6,
+      "null": 0,
+      "failed": 1
+    },
+    "normal": {
+      "abnormal": 7,
+      "normal": 31,
+      "null": 0,
+      "failed": 0
+    },
+    "pending": {
+      "abnormal": 0,
+      "normal": 0,
+      "null": 0,
+      "failed": 0
+    }
+  },
+  "rounds": 2,
+  "both_valid": 29,
+  "same_verdict": 28
+}
