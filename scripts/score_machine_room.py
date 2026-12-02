@@ -105,7 +105,9 @@ def compute(manifest, predictions, round_no=1, rounds=None):
 
 
 def markdown(m):
-    lines = ["# 机房巡检 v1 · 图像级结果", ""]
+    lines = ["# 机房巡检 v1 · 图像级结果", "",
+             "真值来源：目录分组（`异常/` 为 abnormal，顶层为 normal），"
+             "已排除 1 张与 `...165000_880` 完全重复的图；评分依据仅为图像级三态。", ""]
 
     if m["complete"]:
         lines.append(f"**记录完整性：完整**（应到 {sum(m['sample_counts'].values())} 条/轮 × {m['rounds_expected']} 轮，全部到齐、无重复）")
