@@ -24,7 +24,7 @@ from qwen_probe.safety import assert_output_ignored
 from qwen_probe.transport import OpenAITransport
 from scripts.run_eval import call, image_path, load_images, write_line
 
-TRUTHS = {"abnormal", "normal"}
+TRUTHS = {"abnormal", "normal", "pending"}
 FIELDS = ("sample_id", "truth", "run", "verdict", "is_anomaly", "uncertain",
           "anomaly_types", "error_kind", "retries", "model_seconds")
 
@@ -41,7 +41,7 @@ def read_manifest(path):
             raise ConfigError("sample_id 缺失或重复")
         ids.add(sid)
         if (row.get("truth") or "").strip() not in TRUTHS:
-            raise ConfigError(f"{sid}: truth 必须是 abnormal 或 normal")
+            raise ConfigError(f"{sid}: truth 必须是 abnormal、normal 或 pending")
         if not (row.get("image") or "").strip():
             raise ConfigError(f"{sid}: image 为空")
     return rows
@@ -63,18 +63,16 @@ def evaluate(rows, images, config, transport, rounds, manifest_bytes):
         "prompt_sha256": hashlib.sha256(config.prompt_text.encode()).hexdigest(),
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "sample_count": len(rows),
-        "truth_counts": {
-            "abnormal": sum(r["truth"].strip() == "abnormal" for r in rows),
-            "normal": sum(r["truth"].strip() == "normal" for r in rows),
-        },
+        "truth_counts": {t: sum(r["truth"].strip() == t for r in rows)
+                         for t in ("abnormal", "normal", "pending")},
         "image_sha256": {r["sample_id"]: images[r["sample_id"]][1] for r in rows},
     }
     out.mkdir(parents=True, exist_ok=False)
     (out / "run_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     counts = {"requests": 0, "received": 0, "parsed": 0, "failed": 0}
-    by_truth = {"abnormal": {"abnormal": 0, "normal": 0, "null": 0, "failed": 0},
-                "normal": {"abnormal": 0, "normal": 0, "null": 0, "failed": 0}}
+    zero = {"abnormal": 0, "normal": 0, "null": 0, "failed": 0}
+    by_truth = {"abnormal": dict(zero), "normal": dict(zero), "pending": dict(zero)}
 
     with (out / "predictions.jsonl").open("w", encoding="utf-8") as stream:
         for run in range(1, rounds + 1):
@@ -147,11 +145,14 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--rounds", type=int, default=2)
+    parser.add_argument("--limit", type=int, default=0, help="只跑前 N 张（冒烟用），0 表示全部")
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--max-attempts", type=int, default=2)
     args = parser.parse_args()
     try:
         rows = read_manifest(args.manifest)
+        if args.limit:
+            rows = rows[: args.limit]
         args.image = str(image_path(args.data_root, rows[0]))
         config = build_config(args, os.environ)
         if not config.out_dir.name.startswith("machine_room_"):

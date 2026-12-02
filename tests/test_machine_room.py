@@ -95,6 +95,46 @@ class MachineRoomTests(unittest.TestCase):
             self.assertIn(key, meta)
         self.assertEqual(len(meta["image_sha256"]), 2)
 
+    def test_pending_is_accepted_and_not_scored(self):
+        """pending 行可被接收，但不进分母。"""
+        rows = [{"sample_id": "p1", "truth": "pending", "image": "p1.jpg"},
+                {"sample_id": "a1", "truth": "abnormal", "image": "a1.jpg"}]
+
+        def handler(url, n):
+            body = {"is_anomaly": True, "uncertain": False, "anomaly_types": [],
+                    "description": "有异物", "location": "中央"}
+            return TransportResponse({}, json.dumps(body), None, None, None)
+
+        out, metrics, _ = self._run(rows, handler, rounds=1)
+        self.assertEqual(metrics["by_truth"]["pending"]["abnormal"], 1)
+        self.assertEqual(metrics["provenance"]["truth_counts"]["pending"], 1)
+        from scripts.score_machine_room import compute as score
+        preds = [json.loads(l) for l in (out / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
+        m = score({"p1": {"truth": "pending"}, "a1": {"truth": "abnormal"}}, preds, 1, 1)
+        self.assertEqual(m["sample_counts"]["abnormal"], 1)
+        self.assertEqual(m["sample_counts"]["pending"], 1)
+        self.assertEqual(m["truth_abnormal"]["abnormal"], 1)
+
+    def test_missing_and_duplicate_records_are_reported(self):
+        """缺记录 / 重复记录必须被检出，且 complete=False。"""
+        manifest = {s: {"truth": "normal"} for s in ("s1", "s2", "s3")}
+        preds = [
+            {"sample_id": "s1", "truth": "normal", "run": 1, "verdict": "normal"},
+            {"sample_id": "s1", "truth": "normal", "run": 1, "verdict": "normal"},
+            {"sample_id": "s2", "truth": "normal", "run": 1, "verdict": "normal"},
+        ]
+        m = compute(manifest, preds, 1, 1)
+        self.assertFalse(m["complete"])
+        self.assertEqual(m["duplicates"], ["s1#r1"])
+        self.assertEqual(m["missing"], ["s3#r1"])
+
+    def test_complete_batch_is_flagged_complete(self):
+        manifest = {s: {"truth": "normal"} for s in ("s1", "s2")}
+        preds = [{"sample_id": s, "truth": "normal", "run": r, "verdict": "normal"}
+                 for s in ("s1", "s2") for r in (1, 2)]
+        m = compute(manifest, preds, 1, 2)
+        self.assertTrue(m["complete"])
+
     def test_abstain_and_failed_are_separated(self):
         """弃权与失败必须分开计数；基线由真实样本量动态生成。"""
         manifest = {"a1": {"truth": "abnormal"}, "n1": {"truth": "normal"}}
